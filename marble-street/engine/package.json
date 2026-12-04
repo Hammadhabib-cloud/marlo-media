@@ -1,1 +1,8 @@
-{ "private": true, "dependencies": { "@fontsource/archivo-black": "5.1.0", "three": "0.170.0" } }
+{
+  "name": "marble-street-engine",
+  "private": true,
+  "dependencies": {
+    "three": "0.170.0",
+    "@fontsource/archivo-black": "5.1.0"
+  }
+}

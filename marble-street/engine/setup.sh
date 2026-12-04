@@ -2,8 +2,9 @@
 # One-time setup of the Marble Street engine in a fresh cloud container.
 # Creates ~/ms/shared with node_modules and the Kokoro voice. Safe to re-run.
 set -e
+ENG=$(cd "$(dirname "$0")" && pwd)
 SH=${MS_HOME:-$HOME/ms}/shared; mkdir -p "$SH"; cd "$SH"
-cp "$(dirname "$0")/package.json" .
+cp "$ENG/package.json" .
 [ -d node_modules/three ] || npm install --silent --no-audit --no-fund
 python3 -c "import sherpa_onnx, soundfile, numpy" 2>/dev/null || pip install --break-system-packages -q sherpa-onnx==1.12.40 soundfile numpy
 if [ ! -f voice/kokoro-en-v0_19/model.onnx ]; then
